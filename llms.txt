@@ -1,0 +1,23 @@
+# Lano Releases
+
+> Lano is a local-first personal productivity workbench built with Rust, Tauri v2, and SQLite for Windows and Android, combining Markdown notes, Focus 3 daily execution, desktop widgets, bilingual Arabic/English voice memos, and optional zero-knowledge end-to-end encrypted sync.
+
+This repository (`belal-waheed/lano-releases`) is a zero-source public binary mirror hosting signed Windows installers, Android APKs, Tauri updater metadata (`latest.json`), and `SHA256SUMS.txt`.
+
+## Canonical URLs
+- Official Website: https://lano-cloud.pages.dev/
+- Download Page: https://lano-cloud.pages.dev/download
+- Bilingual Changelog (EN / AR): https://lano-cloud.pages.dev/changelog
+- Latest Release Page: https://github.com/belal-waheed/lano-releases/releases/latest
+- Latest Release API: https://lano-sync-relay.obel.workers.dev/v1/releases/latest
+- Latest SHA-256 Checksums: https://github.com/belal-waheed/lano-releases/releases/latest/download/SHA256SUMS.txt
+- Latest Updater Manifest: https://github.com/belal-waheed/lano-releases/releases/latest/download/latest.json
+
+## Supported Platforms
+- Windows 10 / 11 (x64): NSIS `.exe` setup (recommended) and `.msi` enterprise installer.
+- Android (arm64 / aarch64): release-signed `.apk` with native Kotlin AppWidgets and Share Sheet.
+
+## Cryptography & Privacy Summary
+- Works 100% offline with no required account and zero background telemetry.
+- Local storage uses SQLite WAL + FTS5 full-text search with optional bidirectional Obsidian Vault Mirror.
+- Optional E2EE sync derives keys locally with Argon2id (64 MiB, t=3, p=1) -> HKDF-SHA256, encrypts envelopes with XChaCha20-Poly1305, and merges note bodies with Loro CRDT.
